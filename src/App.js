@@ -1,38 +1,60 @@
-// import './App.css';
+import './App.css';
+// import Getdata from './Getdata';
 // // import Getdata from './Getdata';
-// // // import Getdata from './Getdata';
-// // import Home_task from './Task/Home_task'; 
-// // import Project from './Project';
-// import axios from 'axios';
-// import Crypto from './Crypto';
-// import Popup from './Popup';
-// import Colourchange from './Colourchange';
-// import { useEffect } from 'react';
-// import Login from './Login';
+// import Home_task from './Task/Home_task'; 
+// import Project from './Project';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import axios from 'axios';
+import Crypto from './Crypto';
+import Popup from './Popup';
+import Colourchange from './Colourchange';
+import { useEffect } from 'react';
+import Login from './Login';
+import OrderTracking from './OrderTracking';
+import MongoData from './MongoData';
+import Registration from './Registration';
+import Datasharing from './Datasharing';
+import AdminPage from './AdminPage';
+import CartPage from './CartPage';
+import ProductPage from './ProductPage';
+import OrderTrackingPage from './OrderTrackingPage';
 
 
-// function App() {
+function App() {
 
-//   // useEffect(()=>{
-//   //   axios.get("http://localhost:5000")
-//   //   .then((res)=>console.log(res))
-//   // } ,[])
-
-
-//   return (
-//     <div>
-//        {/* <Crypto/>  */}
-//       {/* <Popup/>
-//       <Colourchange/> */}
-//       <Login/>
+  // useEffect(()=>{
+  //   axios.get("http://localhost:5000")
+  //   .then((res)=>console.log(res))
+  // } ,[])
 
 
-//       {/*This is to test the git */}
-//     </div>
-//   );
-// }
+  return (
+    <div>
+       {/* <Crypto/>  */}
+      {/* <Popup/>
+      <Colourchange/> */}
+      {/* <Login/> */}
+      {/* <OrderTracking/> */}
+      {/* <MongoData/> */}
+      {/* <Registration/> */}
+      {/* <Datasharing/> */}
+      {/* <ProductPage/> */}
+      {/* <AdminPage/> */}
+      {/* <CartPage/> */}
 
-// export default App;
+      <Routes>
+      <Route path="/" element={<AdminPage />} />
+      <Route path="/cart" element={<CartPage />} />
+      <Route path="/track-order/:orderId" element={<OrderTrackingPage />} />
+    </Routes>
+
+
+      {/*This is to test the git */}
+    </div>
+  );
+}
+
+export default App;
  
 
 // import Parent from "./Parent";
@@ -93,56 +115,56 @@
 
 // export default App;
 
-import React from 'react'
-import axios from 'axios'
-import { useEffect , useState } from 'react'
-import StudentList from './StudentList'
-import TextField from '@mui/material/TextField'
-import Button from '@mui/material/Button';
-import Paper from '@mui/material/Paper';
-import StudentCard from './StudentCard'
+// import React from 'react'
+// import axios from 'axios'
+// import { useEffect , useState } from 'react'
+// import StudentList from './StudentList'
+// import TextField from '@mui/material/TextField'
+// import Button from '@mui/material/Button';
+// import Paper from '@mui/material/Paper';
+// import StudentCard from './StudentCard'
 
-function App() {
+// function App() {
 
-  const[data , setData] = useState([])
+//   const[data , setData] = useState([])
 
-  useEffect(()=>{
-    axios.get("https://jsonplaceholder.typicode.com/users ")
-    .then((res)=>{setData(res.data)})
-  } ,[])
+//   useEffect(()=>{
+//     axios.get("https://jsonplaceholder.typicode.com/users ")
+//     .then((res)=>{setData(res.data)})
+//   } ,[])
 
-  function check()
-  {
-    if(data=="")
-    {
-      console.log("No students available")
-    }
-  }
+//   function check()
+//   {
+//     if(data=="")
+//     {
+//       console.log("No students available")
+//     }
+//   }
 
+// 1
+//   return (
+//     <div>
 
-  return (
-    <div>
+//     <check/>
 
-    <check/>
+//     <Paper elevation={24} style={{width : "45%" , height : "45vh" , marginLeft : "30%" , marginTop : "5%" , textAlign : "center"}}>
+//       <h1 style={{textAlign : "center"}}>Student Details application</h1>
+//       <TextField required label="UserName" variant="standard" helperText = "UserName is required" fullWidth /> 
+//        <TextField required type='password' label="Password" variant="standard" helperText = "Password is required" fullWidth />
+//        <Button variant='contained'>Sign Up</Button> 
+//     </Paper>
+//     <br/>
 
-    <Paper elevation={24} style={{width : "45%" , height : "45vh" , marginLeft : "30%" , marginTop : "5%" , textAlign : "center"}}>
-      <h1 style={{textAlign : "center"}}>Student Details application</h1>
-      <TextField required label="UserName" variant="standard" helperText = "UserName is required" fullWidth /> 
-       <TextField required type='password' label="Password" variant="standard" helperText = "Password is required" fullWidth />
-       <Button variant='contained'>Sign Up</Button> 
-    </Paper>
-    <br/>
-
-    <Button variant='contained'>Details</Button> <br/>
-       <StudentList data={data}/>
+//     <Button variant='contained' onClick={<StudentCard/>}>Details</Button> <br/>
+//        <StudentList data={data}/>
 
        
 
-    </div>
-  )
-}
+//     </div>
+//   )
+// }
 
-export default App
+// export default App
 
 //name ,username ,email ,address
 
